@@ -28,7 +28,15 @@
   initHeroHeader();
   if (window.innerWidth > 980) initSolidHeaderOnScroll();
 
-  const items = byCat('another');
+  const categoryItems = byCat('another');
+  const featuredIds = new Set([
+    'endless-knot-ring',
+    'hoodie-everyday',
+    'ring-tattoo-session',
+  ]);
+  const items = categoryItems.length
+    ? categoryItems
+    : PRODUCTS.filter((product) => featuredIds.has(product.id));
   renderCards('[data-grid]', items);
   document.querySelector('[data-empty]').hidden = items.length > 0;
 </script>
