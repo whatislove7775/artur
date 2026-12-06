@@ -51,6 +51,7 @@ function headerMarkup(prefix) {
       <a class="nav-swap__default" href="${p}tattoo.html"><span class="nav-label">tattoo</span><span class="header-icon-box"><img class="header-icon" src="${p}assets/menu-icons/tattoo.svg" alt=""></span></a>
       <a class="nav-swap__hover" href="${p}index.html?cat=jewellery"><span class="nav-label">jewellery</span><span class="header-icon-box"><img class="header-icon" src="${p}assets/menu-icons/jewellery.svg" alt=""></span></a>
     </span>
+    <a class="nav-swap__hover nav-another" href="${p}another.html"><span class="nav-label">another</span><span class="header-icon-box"><img class="header-icon" src="${p}assets/menu-icons/another.svg" alt=""></span></a>
   </nav>
   <div class="header__spacer"></div>
   <div class="header__right">
@@ -85,6 +86,10 @@ function headerMarkup(prefix) {
       <a class="mobile-menu__link" href="${p}index.html?cat=jewellery">
         <span>jewellery</span>
         <span class="mobile-menu__icon-box"><img class="mobile-menu__icon" src="${p}assets/menu-icons/jewellery.svg" alt=""></span>
+      </a>
+      <a class="mobile-menu__link" href="${p}another.html">
+        <span>another</span>
+        <span class="mobile-menu__icon-box"><img class="mobile-menu__icon" src="${p}assets/menu-icons/another.svg" alt=""></span>
       </a>
       <a class="mobile-menu__link" href="${p}tattoo.html">
         <span>tattoo</span>
@@ -289,10 +294,7 @@ function footerMarkup(brand) {
   </div>`;
 }
 
-/* hovering "all items" reveals garment/jewellery to its right (see
-   .nav-items-reveal in style.css) — a short grace period on leaving
-   "all items" keeps it open long enough for the pointer to reach the
-   revealed links without it collapsing mid-travel. */
+/* Keep the category links open while moving across the gaps between them. */
 function initItemsMenu() {
   const nav = document.querySelector('.nav');
   const itemsLink = document.querySelector('.nav-items');
@@ -305,11 +307,17 @@ function initItemsMenu() {
   };
   const scheduleHide = () => {
     clearTimeout(hideTimer);
-    hideTimer = setTimeout(() => nav.classList.remove('items-active'), 220);
+    hideTimer = setTimeout(() => {
+      if (!nav.contains(document.activeElement)) nav.classList.remove('items-active');
+    }, 350);
   };
 
   itemsLink.addEventListener('mouseenter', show);
   itemsLink.addEventListener('mouseleave', scheduleHide);
+  itemsLink.addEventListener('focus', show);
+  nav.addEventListener('focusout', (event) => {
+    if (!nav.contains(event.relatedTarget)) nav.classList.remove('items-active');
+  });
   nav.querySelectorAll('.nav-swap__hover').forEach((el) => {
     el.addEventListener('mouseenter', show);
     el.addEventListener('mouseleave', scheduleHide);

@@ -306,11 +306,8 @@ body.cart-open .icon-toggle__b { opacity: 1; transform: rotate(0); }
 .nav-items { margin-right: -16px; }
 .nav.items-active .nav-items__colon { opacity: 1; }
 
-/* hovering "all items" swaps about/tattoo for the two catalogue
-   filters, garment + jewellery. Both states are stacked on top of
-   each other (absolute + a fixed-width placeholder) so the swap never
-   changes .nav's own width — nothing in the row shifts position when
-   it happens. */
+/* Reserve space for the category links so revealing them keeps the
+   desktop header in place. */
 .nav-swap {
   position: relative;
   display: inline-block;
@@ -322,16 +319,25 @@ body.cart-open .icon-toggle__b { opacity: 1; transform: rotate(0); }
   left: 0;
   top: 0;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   transition: opacity .15s ease;
   white-space: nowrap;
 }
-.nav.items-active .nav-swap__default { opacity: 0; pointer-events: none; }
-.nav.items-active .nav-swap__hover { opacity: 1; pointer-events: auto; }
+.nav .nav-another { position: static; }
+.nav.items-active .nav-swap__default { opacity: 0; visibility: hidden; pointer-events: none; }
+.nav.items-active .nav-swap__hover { opacity: 1; visibility: visible; pointer-events: auto; }
 /* higher specificity than the rule above, so hovering garment/jewellery
    itself still greys it out like every other nav link instead of
    staying pinned at full opacity */
 .nav.items-active .nav-swap__hover:hover { opacity: .55; }
+
+@media (min-width: 981px) and (max-width: 1250px) {
+  .header { column-gap: 24px; padding-inline: 32px; }
+  .nav { gap: 30px; transform: none; }
+  .header__right { gap: 32px; }
+  .header__right-group { gap: 24px; }
+}
 
 /* index.html desktop only, once the menu-strip photo block has fully
    scrolled past (see initHeroHeader in site.js) — every header button

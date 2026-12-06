@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artasimn — Another</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="css/style.css?v=20260916">
+</head>
+<body>
+
+<header class="header"></header>
+<div class="hero-mobile hero-mobile--half"></div>
+
+<main class="catalogue catalogue--top-desktop" aria-label="Another">
+  <div class="grid-2" data-grid></div>
+  <p class="catalogue__heading" data-empty hidden>No items yet.</p>
+</main>
+
+<footer class="footer"></footer>
+
+<script src="js/data.js?v=20260916"></script>
+<script src="js/site.js?v=20260916"></script>
+<script>
+  mountHeader();
+  mountFooter();
+  mountHeroMobile('', { label: 'Another' });
+  initHeroHeader();
+  if (window.innerWidth > 980) initSolidHeaderOnScroll();
+
+  const items = byCat('another');
+  renderCards('[data-grid]', items);
+  document.querySelector('[data-empty]').hidden = items.length > 0;
+</script>
+</body>
+</html>
